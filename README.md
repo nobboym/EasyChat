@@ -1,8 +1,10 @@
 # EasyChat
 
-**Paper** · Java 21 · v1.9.0 · [nob_boy](https://github.com/nobboym)
+**Minecraft Paper plugin** · Java 21 · v1.9.0 · [nob_boy](https://github.com/nobboym)
 
-Format chat by rank and give players control over mentions and ignore lists. Server staff can preview formats, set cooldowns and choose what happens when a message matches a filtered word.
+[Download the latest JAR](https://github.com/nobboym/EasyChat/releases/latest) · [Commands, permissions and API](REFERENCE.md) · [All plugins](https://github.com/nobboym)
+
+**Rank-based chat, mentions, filters and ignore lists.** Format chat by rank and give players control over mentions and ignore lists. Server staff can preview formats, set cooldowns and choose what happens when a message matches a filtered word.
 
 ## Using EasyChat
 
@@ -16,11 +18,9 @@ Configure ranks, chat formats and shortcuts in `config.yml`. Use `messages.yml` 
 
 [badwords.yml](src/main/resources/badwords.yml) · [config.yml](src/main/resources/config.yml) · [messages.yml](src/main/resources/messages.yml)
 
-See the [command and permission definitions](src/main/resources/plugin.yml) for the full list of registered commands and defaults.
-
 ## Build and install
 
-Optional integrations include LuckPerms for ranks, Vault for balances and PlaceholderAPI for server-defined formats.
+Optional integrations include LuckPerms for ranks, Vault for chat metadata and balances and PlaceholderAPI for server-defined formats.
 
 1. Install JDK 21 and Gradle 8.12.
 2. Run `gradle build` from the repository root.
