@@ -1,0 +1,64 @@
+# EasyChat 1.9.0
+# Use & color codes. Run /easychat reload after edits.
+# Player announcements can use {player}, {player_displayname}, {player_world},
+# {group}, {prefix}, {suffix}, {balance}, {player_health} and PlaceholderAPI.
+help:
+  player: '&e/easychat preview &8| &e/mention [on|off|status] &8| &e/ignore'
+  admin: '&6/easychat &feditor &8| &freload &8| &fstatus'
+preview: 'Hello, everyone!'
+admin:
+  denied: '&cYou do not have permission to manage EasyChat.'
+  reloaded: '&aEasyChat settings, messages and word list reloaded.'
+  failed: '&cEasyChat kept the previous settings. Check the console for details.'
+
+editor:
+  title: '&8EasyChat settings'
+  delay: '&6Chat delay &f{value}s'
+  caps: '&6Caps filter &f{value}'
+  percent: '&6Caps threshold &f{value}%'
+  mentions: '&6Mention alerts &f{value}'
+  at: '&6Require @name &f{value}'
+  filter: '&6Word filter &f{value}'
+  step: '&7Left click +1s  /  Right click -1s'
+  percent-step: '&7Left click +5%  /  Right click -5%'
+  toggle: '&7Click to switch on or off'
+  cycle: '&7Left click next  /  Right click previous'
+  save: '&8Changes save immediately'
+
+mention:
+  enabled: '&aMentions enabled.'
+  disabled: '&cMentions disabled.'
+  usage: '&e/mention [on|off|status]'
+  # In the action bar {player} is the sender. Leave blank to hide the bar.
+  actionbar: '&eYou were mentioned by &6{player}'
+cooldown:
+  message: '&cWait &f{time}s &cbefore chatting again.'
+filter:
+  blocked: '&cYour message contains a blocked word.'
+
+ignore:
+  help: '&e/ignore add <player> &8| &eremove <player> &8| &elist &8| &etoggle &7(clear all)'
+  players-only: '&cOnly players can use /ignore.'
+  usage-add: '&e/ignore add <player>'
+  usage-remove: '&e/ignore remove <player>'
+  not-found: '&cPlayer not found.'
+  self: '&cYou cannot ignore yourself.'
+  added: '&aYou are now ignoring &e{player}&a.'
+  already: '&e{player} &cis already ignored.'
+  removed: '&aYou are no longer ignoring &e{player}&a.'
+  not-ignored: '&cYou are not ignoring that player.'
+  list: '&eIgnored players &8» &f{players}'
+  empty: '&7You are not ignoring anyone.'
+  cleared: '&aYour ignore list has been cleared.'
+
+# Exact world names take priority over dimension defaults.
+# Leave a death message blank to keep the original Paper text.
+death:
+  default: '&c{player} &7died'
+  world: '&c{player} &7died in &e{player_world}'
+  nether: '&c{player} &7died in the Nether'
+  the_end: '&c{player} &7died in the End'
+
+# Uncomment to enable custom player kill messages with EasyChat.Kill.custom.
+# kill:
+#   default: '&c{player} &7was slain by &e{killer}'

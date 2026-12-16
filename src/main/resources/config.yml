@@ -1,0 +1,63 @@
+# EasyChat 1.9.0 on Paper 1.21.11
+# Run /easychat reload after editing these files. /easychat editor changes the common options.
+# Use spaces for indentation. Invalid changes leave the last working settings active.
+chat:
+  # Seconds between chat messages. Zero turns off the delay. Decimals are allowed.
+  cooldown: 3
+  # Include {message} exactly once. Use & colors in templates.
+  # {rank_color} comes from ranks below. {prefix_space} includes a space only when a prefix exists.
+  format: '{rank_color}{prefix_space}{player} &7» &f{message}'
+  # Optional overrides keyed by the LuckPerms primary group.
+  # Example entry under formats
+  #   admin: '&4[Staff] &f{player} &8» &f{message}'
+  formats: {}
+  # Set either message to an empty string to hide it. Existing suppressed events stay suppressed.
+  joinmsg: '&n&4  +  &r===&f&l{player}&r===&n&6  +  &r'
+  leavemsg: '&n&4  -  &r===&f&l{player}&r===&n&6  -  &r'
+
+# The default color also applies to unlisted ranks. Prefix and suffix come from LuckPerms or Vault.
+ranks:
+  default: '&7'
+  iron: '&f'
+  admin: '&c&l'
+
+caps:
+  enabled: true
+  # Lowercase words above this percentage of capital letters. Short words keep their case.
+  max-percent: 70
+  min-letters: 3
+
+mention:
+  enabled: true
+  # False accepts both a name and @name. True requires @name.
+  require-at: false
+  # Minimum seconds between pings from the same sender to the same recipient.
+  cooldown: 3
+  # Set sound to NONE for silent action bars.
+  sound: ENTITY_EXPERIENCE_ORB_PICKUP
+  volume: 1.0
+  pitch: 1.5
+
+badword:
+  # ALERT keeps the old behavior. BLOCK rejects the message. MASK replaces matching words.
+  # OFF disables matching. Edit whole words or phrases in badwords.yml.
+  mode: ALERT
+  replacement: '***'
+  alert-staff: true
+  alert-format: '&c[Alert] &7{player} &cused a filtered word &f({badword})'
+
+# Custom shortcuts work in player chat and in server templates. Use exact spelling.
+# Built-ins include {player}, {player_displayname}, {player_world}, {player_health},
+# {player_max_health}, {rank_color}, {group}, {prefix}, {suffix}, {balance} and {money}.
+# You can place PlaceholderAPI tokens in templates and configured shortcuts.
+# Arbitrary %placeholders% typed by a player stay literal.
+placeholders:
+  '[MONEY]': '${balance}'
+  '[RANK]': '{group}'
+  '[WORLD]': '{player_world}'
+
+api:
+  # Only registered integrations from this list may broadcast through the API or manage filtered words.
+  allowed-plugins: []
+
+debug: false

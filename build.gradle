@@ -1,0 +1,45 @@
+plugins {
+    id 'java'
+}
+
+group = 'EasyChat'
+version = '1.9.0'
+
+java {
+    toolchain.languageVersion.set(JavaLanguageVersion.of(21))
+}
+
+repositories {
+    mavenCentral()
+    maven { url = 'https://repo.extendedclip.com/releases/' }
+    maven { url = 'https://jitpack.io' }
+    maven { url = 'https://repo.papermc.io/repository/maven-public/' }
+}
+
+def paper = file(findProperty('paperServer') ?: '../../../Paper-1.21.11')
+
+def papi = fileTree(dir: findProperty('placeholderApiDir') ?: "$paper/setup/plugintest/tooling/api", include: 'PlaceholderAPI-*.jar')
+
+dependencies {
+    if (papi.files.size() == 1) compileOnly papi
+    else compileOnly 'me.clip:placeholderapi:2.11.7'
+
+    if (file("$paper/libraries/io/papermc/paper/paper-api").isDirectory()) {
+        compileOnly fileTree(dir: "$paper/libraries", include: '**/*.jar')
+        compileOnly fileTree(dir: "$paper/plugins", includes: ['LuckPerms-Bukkit-*.jar','VaultUnlocked-*.jar'])
+    } else {
+        compileOnly 'io.papermc.paper:paper-api:1.21.11-R0.1-SNAPSHOT'
+        compileOnly('com.github.MilkBowl:VaultAPI:1.7') { transitive = false }
+        compileOnly 'net.luckperms:api:5.4'
+    }
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+    options.compilerArgs.add('-proc:none')
+}
+
+jar {
+    archiveBaseName.set('EasyChat')
+    archiveVersion.set(project.version)
+}

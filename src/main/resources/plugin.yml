@@ -1,0 +1,92 @@
+name: EasyChat
+main: local.easychat.Main
+version: '1.9.0'
+softdepend: [LuckPerms, Vault, PlaceholderAPI]
+api-version: '1.21'
+author: nob_boy
+description: Configurable SMP chat with per-rank formats, persistent preferences and moderation.
+commands:
+  easychat:
+    description: View help or manage chat settings.
+    usage: /easychat [help|status|preview|reload|editor]
+  mention:
+    description: Manage your mention notifications.
+    usage: /mention [on|off|status]
+  ignore:
+    description: Manage your personal ignore list.
+    usage: /ignore [add|remove|list|toggle] [player]
+permissions:
+  EasyChat.Admin:
+    description: Edit and reload chat settings
+    default: op
+  EasyChat.Admin.BadwordAlert:
+    description: Receive staff alerts for filtered words
+    default: op
+  EasyChat.Chat.joinmsg:
+    default: true
+  EasyChat.Chat.leavemsg:
+    default: true
+  EasyChat.Bypass.cooldown:
+    default: op
+  EasyChat.Bypass.Caps:
+    default: op
+  EasyChat.Bypass.Filter:
+    default: false
+  EasyChat.Color.*:
+    description: Use all legacy color codes
+    default: false
+  EasyChat.Format.*:
+    description: Use all legacy formatting codes
+    default: false
+  EasyChat.Death.custom:
+    default: op
+  EasyChat.Kill.custom:
+    default: op
+  EasyChat.API.Use:
+    default: false
+  EasyChat.Admin.API:
+    default: op
+  EasyChat.Color.&0:
+    default: false
+  EasyChat.Color.&1:
+    default: false
+  EasyChat.Color.&2:
+    default: false
+  EasyChat.Color.&3:
+    default: false
+  EasyChat.Color.&4:
+    default: false
+  EasyChat.Color.&5:
+    default: false
+  EasyChat.Color.&6:
+    default: false
+  EasyChat.Color.&7:
+    default: false
+  EasyChat.Color.&8:
+    default: false
+  EasyChat.Color.&9:
+    default: false
+  EasyChat.Color.&a:
+    default: false
+  EasyChat.Color.&b:
+    default: false
+  EasyChat.Color.&c:
+    default: false
+  EasyChat.Color.&d:
+    default: false
+  EasyChat.Color.&e:
+    default: false
+  EasyChat.Color.&f:
+    default: false
+  EasyChat.Format.&k:
+    default: false
+  EasyChat.Format.&l:
+    default: false
+  EasyChat.Format.&m:
+    default: false
+  EasyChat.Format.&n:
+    default: false
+  EasyChat.Format.&o:
+    default: false
+  EasyChat.Format.&r:
+    default: false
